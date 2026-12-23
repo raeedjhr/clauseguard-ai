@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { useState, useMemo } from "react";
 import {
   ArrowLeft,
@@ -58,15 +59,13 @@ export function Workspace({
   const scripts = negotiate(hits, r.kind, l);
   const risk = score(hits);
   function go(h: Hit, toCard: boolean) {
-    focus(key(h));
-    set(0);
-    requestAnimationFrame(() => {
-      const target = document.getElementById(
-        toCard ? "c" + key(h) : "q" + h.start,
-      );
-      target?.focus({ preventScroll: true });
-      target?.scrollIntoView({ block: "center" });
+    flushSync(() => {
+      focus(key(h));
+      set(0);
     });
+    const target = document.getElementById(toCard ? "c" + key(h) : "q" + h.start);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "center" });
   }
   async function copy(text: string) {
     try {

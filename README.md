@@ -30,9 +30,9 @@ npm run build
 npm run preview
 ```
 
-Development uses `/`. The production build and preview use `/clauseguard-ai/`. Vite emits the PDF.js worker as a same-origin asset with the same base path. For GitHub Pages, select **GitHub Actions** as the Pages source. The workflow verifies pushes to `main` before deploying only `dist/`. The demo link is the intended destination pending publication.
+Development uses `/`. The production build and preview use `/clauseguard-ai/`. Vite emits the PDF.js worker as a same-origin asset with the same base path. For GitHub Pages, publish the contents of `dist/` at the root of the `gh-pages` branch with a `.nojekyll` file. Rebuild and publish after source updates.
 
-Run `npm run qa` after building to start a temporary loopback preview on port 4187. The test uses Microsoft Edge on Windows and Playwright Chromium elsewhere. Install the latter with `npx playwright install chromium` where needed. The suite generates synthetic files, intercepts Gemini requests and writes local screenshots and exports under ignored `.qa/`.
+Run `npm run qa` after building to start a temporary loopback preview on port 4187. The test uses installed Google Chrome via Playwright. The suite generates synthetic files, intercepts Gemini requests and writes local screenshots and exports under ignored `.qa/`.
 
 ## Architecture
 

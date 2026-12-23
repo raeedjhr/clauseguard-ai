@@ -245,7 +245,7 @@ textarea {
   align-items: center;
   background: color-mix(in srgb, var(--wash) 45%, var(--box));
   border: 1.5px dashed #96b2ed;
-  border-radius: 14px;
+  border-radius: 10px;
   min-height: 222px;
   padding: 20px;
   width: 100%;
@@ -263,7 +263,7 @@ textarea {
   color: var(--blue);
   width: 60px;
   height: 60px;
-  border-radius: 18px;
+  border-radius: 10px;
   margin-bottom: 14px;
 }
 .cloud svg {
@@ -363,13 +363,11 @@ strong {
   width: 25px;
   height: 25px;
 }
-.s1 .tile {
-  background: var(--mint);
-  color: var(--green);
-}
-.s2 .tile {
-  background: #f2ecff;
-  color: #7044cd;
+.remove-file {
+  color: var(--blue);
+  text-decoration: underline;
+  min-height: 42px;
+  width: 100%;
 }
 .limits,
 footer,
@@ -674,7 +672,7 @@ th {
     flex: 1;
   }
   .intro {
-    margin: 24px 0 20px;
+    margin: 14px 0;
   }
   .intro p {
     font-size: 15px;
@@ -716,7 +714,8 @@ th {
     padding: 15px;
   }
   .drop {
-    min-height: 190px;
+    min-height: 148px;
+    padding: 12px;
   }
   .privacy {
     font-size: 12px;
