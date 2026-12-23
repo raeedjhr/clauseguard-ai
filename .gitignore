@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env*
+*.log
+*.local
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+.qa/
+.vscode/
+.DS_Store
+*.pem
+*.key
+*.pdf
+*.docx
