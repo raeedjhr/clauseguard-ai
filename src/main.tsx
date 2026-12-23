@@ -324,8 +324,8 @@ function App() {
                 <h1>{t("Review a contract", "Semak kontrak")}</h1>
                 <p>
                   {t(
-                    "Spot risky clauses, understand your rights and prepare to negotiate.",
-                    "Kesan klausa berisiko, fahami hak anda dan bersedia untuk berunding.",
+                    "Check flagged wording against the original text.",
+                    "Semak klausa yang ditanda dalam teks asal.",
                   )}
                 </p>
               </div>
@@ -412,14 +412,14 @@ function App() {
                         {file
                           ? file.name
                           : t(
-                              "Drop your contract here",
-                              "Letak kontrak anda di sini",
+                              "Choose a contract",
+                              "Pilih kontrak",
                             )}
                       </strong>
                       <span className="browse">
                         {file
                           ? t("Choose another file", "Pilih fail lain")
-                          : t("or browse files", "atau pilih fail")}
+                          : t("or drop it here", "atau lepaskan fail di sini")}
                       </span>
                       <small>
                         PDF, DOCX, TXT · {t("Up to", "Sehingga")} 10 MiB
@@ -427,9 +427,14 @@ function App() {
                     </button>
                   </>
                 )}
+                {!paste && file && (
+                  <button className="remove-file" onClick={() => pick()}>
+                    {t("Remove file", "Buang fail")}
+                  </button>
+                )}
                 <button
                   className="primary w-full"
-                  disabled={paste ? !draft : !file}
+                  disabled={paste ? !draft.trim() : !file}
                   onClick={() => request()}
                 >
                   {t("Review contract", "Semak kontrak")}
@@ -450,13 +455,13 @@ function App() {
                 </h2>
                 <p>
                   {t(
-                    "Explore a Malaysian contract in one click.",
-                    "Terokai kontrak Malaysia dengan satu klik.",
+                    "Select a contract to see its clauses.",
+                    "Pilih kontrak untuk melihat klausanya.",
                   )}
                 </p>
                 {[BriefcaseBusiness, House, PenTool].map((Icon, i) => (
                   <button
-                    className={"sample s" + i}
+                    className="sample"
                     key={i}
                     onClick={() => request(i)}
                   >

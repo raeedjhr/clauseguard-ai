@@ -17,7 +17,7 @@ const issues = [],
   calls = [];
 try {
   browser = await chromium.launch({
-    channel: process.platform === "win32" ? "msedge" : undefined,
+    channel: "chrome", args: ["--auto-open-devtools-for-tabs","--no-proxy-server"],
   });
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
@@ -276,7 +276,11 @@ try {
     "OCR",
   );
   await upload("bad.docx", Buffer.from("broken"), "Cannot read");
+  await click("Remove file");
+  assert(await el(".primary").first().isDisabled());
   await click("Paste text");
+  await el("textarea").fill("   ");
+  assert(await el(".primary").first().isDisabled());
   for (const [s, msg] of [
     ["hi", "at least"],
     ["The quick brown fox jumps over the lazy dog twice.", "No clear"],
@@ -321,7 +325,7 @@ try {
   intentional = false;
   reply = "success";
   await click("New review");
-  await el(".s2").click();
+  await el(".sample").nth(2).click();
   await click("Send this document to Gemini");
   await el(".stats").waitFor();
   assert((await txt()).includes("Partial results"));
@@ -347,7 +351,7 @@ try {
       await click("EN");
       await layout();
       await shot(width + mode);
-      await el(".s1").focus();
+      await el(".sample").nth(1).focus();
       await p.keyboard.press("Enter");
       await el(".stats").waitFor();
       await el(".card").first().focus();
@@ -384,3 +388,5 @@ try {
   await browser?.close();
   await server.close();
 }
+
+
